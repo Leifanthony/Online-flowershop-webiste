@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout - Leif Flower Shop</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: 'Raleway', sans-serif;
+      background-color: #fff7f7;
+      margin: 0;
+      padding: 0;
+      background-image: url('f6.jpg');
+    }
+
+    header {
+      background-color: #fff;
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-container img {
+      height: 50px;
+      border-radius: 50%;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+    }
+
+    .checkout-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding: 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .checkout-form, .order-summary {
+      flex: 1 1 400px;
+      background-color: #fff;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      margin-bottom: 1rem;
+      color: #d36b8b;
+    }
+
+    .checkout-form input, .checkout-form select {
+      width: 100%;
+      padding: 0.9rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .checkout-form button {
+      width: 100%;
+      background-color: #d36b8b;
+      color: #fff;
+      padding: 1rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .checkout-form button:hover {
+      background-color: #bb5274;
+    }
+
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .order-item label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .total {
+      font-weight: bold;
+      font-size: 1.1rem;
+      color: #444;
+      padding-top: 1rem;
+      margin-top: 1rem;
+      border-top: 1px dashed #ccc;
+    }
+
+    @media (max-width: 768px) {
+      .checkout-container {
+        flex-direction: column;
+      }
+    }
+
+     .cart-icon {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      font-size: 30px;
+      background-color: white;
+      color: black;
+      padding: 10px;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      transition: background-color 0.3s ease;
+      z-index: 1000;
+    }
+
+    .cart-icon:hover {
+      background-color: rgb(189, 107, 107);
+    }
+
+    input[type="checkbox"] {
+      
+    }
+
+    .cart-panel {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 300px;
+      height: 100%;
+      background-color: #fff;
+      box-shadow: -4px 0 10px rgba(0, 0, 0, 0.1);
+      transition: right 0.3s ease;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    input[type="checkbox"]:checked ~ .cart-panel {
+      right: 0;
+    }
+
+    .cart-panel h2 {
+      color: black;
+      margin-bottom: 20px;
+    }
+
+    .cart-panel ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .cart-panel li {
+      border-bottom: 1px solid #ddd;
+      padding: 10px 0;
+      font-size: 16px;
+    }
+
+    .cart-panel a.checkout-link {
+      display: block;
+      background-color: rgb(180, 115, 115);
+      color: white;
+      text-align: center;
+      padding: 10px;
+      text-decoration: none;
+      font-size: 16px;
+      border-radius: 5px;
+      margin-top: 20px;
+      transition: background-color 0.3s ease;
+    }
+
+    .cart-panel a.checkout-link:hover {
+      background-color: rgb(180, 112, 112);
+    }
+
+  .cart-panel li label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cart-panel input[type="checkbox"] {
+  transform: scale(1.2);
+  accent-color: #ff6600; 
+}
+
+/* Added styles for the thank you popup */
+.thank-you-popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.7);
+  z-index: 1001;
+  justify-content: center;
+  align-items: center;
+}
+
+.thank-you-content {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 10px;
+  max-width: 500px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.thank-you-content h2 {
+  color: #d36b8b;
+  margin-bottom: 1rem;
+}
+
+.thank-you-content p {
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+
+.thank-you-content button {
+  background-color: #d36b8b;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.thank-you-content button:hover {
+  background-color: #bb5274;
+}
+
+/* Order confirmation styles */
+.order-confirmation {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.7);
+  z-index: 1002;
+  justify-content: center;
+  align-items: center;
+}
+
+.order-confirmation-content {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 10px;
+  max-width: 600px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.order-confirmation-content h2 {
+  color: #d36b8b;
+  margin-bottom: 1rem;
+}
+
+.order-confirmation-content ul {
+  text-align: left;
+  margin: 1rem 0;
+  padding-left: 1rem;
+}
+
+.order-confirmation-content button {
+  background-color: #d36b8b;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.order-confirmation-content button:hover {
+  background-color: #bb5274;
+}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <img src="{{ url_for('static', filename='f7.webp') }}" alt="Leif Flower Shop Logo" style="height:60px; width:auto; border-radius:6px; object-fit:cover;">
+      <h1>Leif Flower Shop</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="https://maps.app.goo.gl/a24aFe9REHc1XaG49" target="_blank">Location</a></li>
+        <li><a href="#cart">Cart</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="checkout-container">
+    <!-- Billing Info -->
+    <div class="checkout-form">
+      <h2>Billing Details</h2>
+      <form id="orderForm">
+        <input type="text" placeholder="Full Name" required />
+        <input type="email" placeholder="Email Address" required />
+        <input type="text" placeholder="Shipping Address" required />
+        <input type="text" placeholder="City" required />
+        <input type="text" placeholder="Postal Code" required />
+        <select required>
+          <option value="">Select Country</option>
+          <option>USA</option>
+          <option>UK</option>
+          <option>Philippines</option>
+          <option>Australia</option>
+        </select>
+        <input type="text" placeholder="Card Number" required />
+        <input type="text" placeholder="Expiry Date (MM/YY)" required />
+        <input type="text" placeholder="CVV" required />
+        <button type="submit">Place Order</button>
+      </form>
+    </div>
+
+
+    <div class="order-summary">
+      <h2>Select Your Flowers</h2>
+
+      <div class="order-item">
+        <label>
+          <input type="checkbox" name="items" value="Clear Skies Bouquet" />
+      💐 Clear Skies Bouquet
+        </label>
+        <span>P500.00</span>
+      </div>
+
+      <div class="order-item">
+        <label>
+          <input type="checkbox" name="items" value="Long Stem Red Rose Bouquet" />
+      🌹 Long Stem Red Rose Bouquet
+        </label>
+        <span>P399.00</span>
+      </div>
+
+      <div class="order-item">
+        <label>
+          <input type="checkbox" name="items" value="Love at First Sight Bouque" />
+       💖 Love at First Sight Bouquet
+        </label>
+        <span>P699.00</span>
+      </div>
+
+        <div class="order-item">
+        <label>
+          <input type="checkbox" name="items" value="Rainbow Tulip Bulb Garden" />
+       🌈 Rainbow Tulip Bulb Garden
+        </label>
+        <span>P1000.00</span>
+      </div>
+
+      <div class="total">
+      Total $0.00
+      </div>
+    </div>
+  </div>
+
+ <input type="checkbox" id="cart-toggle" style="display:none ;"/>
+  
+
+  <label for="cart-toggle" class="cart-icon">🛒</label>
+
+  
+  <div class="cart-panel">
+  <h2>Your Cart</h2>
+  <form action="checkout.html" method="GET">
+    <ul>
+      <li>
+        <label>
+          <input type="checkbox" name="items" value="Clear Skies Bouquet" />
+        Clear Skies Bouquet
+        </label>
+      </li>
+      <li>
+        <label>
+          <input type="checkbox" name="items" value="Long Stem Red Rose Bouquet" />
+         Long Stem Red Rose Bouquet
+        </label>
+      </li>
+      <li>
+        <label>
+          <input type="checkbox" name="items" value="Love at First Sight Bouquet" />
+        Love at First Sight Bouquet
+        </label>
+      </li>
+      <li>
+        <label>
+          <input type="checkbox" name="items" value="Rainbow Tulip Bulb Garden" />
+         Rainbow Tulip Bulb Garden
+        </label>
+      </li>
+    </ul>
+    <button type="submit" class="checkout-link">Proceed to Checkout</button>
+  </form>
+</div>
+
+<!-- Thank You Popup -->
+<div class="thank-you-popup" id="thankYouPopup">
+  <div class="thank-you-content">
+    <h2>Thank You!</h2>
+    <p>Your order has been successfully placed. We appreciate your purchase and will start preparing your flowers soon!</p>
+    <button onclick="closeThankYou()">Return to Home</button>
+  </div>
+</div>
+
+<!-- Order Confirmation Popup -->
+<div class="order-confirmation" id="orderConfirmation">
+  <div class="order-confirmation-content">
+    <h2>Your Order Details</h2>
+    <div id="orderDetails"></div>
+    <button onclick="closeOrderConfirmation()">Continue Shopping</button>
+  </div>
+</div>
+
+<script>
+  // Handle form submission
+  document.getElementById('orderForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Get selected items
+    const selectedItems = [];
+    document.querySelectorAll('.order-item input[type="checkbox"]:checked').forEach(item => {
+      selectedItems.push({
+        name: item.value,
+        price: item.closest('.order-item').querySelector('span').textContent
+      });
+    });
+    
+    // Calculate total
+    let total = 0;
+    selectedItems.forEach(item => {
+      const price = parseFloat(item.price.replace(/[^0-9.]/g, ''));
+      total += price;
+    });
+    
+    // Get customer info
+    const customerInfo = {
+      name: document.querySelector('input[type="text"][placeholder="Full Name"]').value,
+      email: document.querySelector('input[type="email"]').value,
+      address: document.querySelector('input[type="text"][placeholder="Shipping Address"]').value,
+      city: document.querySelector('input[type="text"][placeholder="City"]').value,
+      postalCode: document.querySelector('input[type="text"][placeholder="Postal Code"]').value,
+      country: document.querySelector('select').value
+    };
+    
+    // Save order to localStorage
+    const order = {
+      items: selectedItems,
+      customer: customerInfo,
+      total: total.toFixed(2),
+      date: new Date().toLocaleString(),
+      orderNumber: 'ORD-' + Math.floor(Math.random() * 1000000)
+    };
+    localStorage.setItem('lastOrder', JSON.stringify(order));
+    
+    // Show thank you popup
+    document.getElementById('thankYouPopup').style.display = 'flex';
+  });
+
+  // Close the thank you popup and redirect to home with order parameter
+  function closeThankYou() {
+    document.getElementById('thankYouPopup').style.display = 'none';
+    
+    // Show order confirmation before redirecting
+    const order = JSON.parse(localStorage.getItem('lastOrder'));
+    if (order) {
+      let orderHTML = `
+        <p><strong>Order #:</strong> ${order.orderNumber}</p>
+        <p><strong>Date:</strong> ${order.date}</p>
+        <p><strong>Customer:</strong> ${order.customer.name}</p>
+        <p><strong>Email:</strong> ${order.customer.email}</p>
+        <p><strong>Shipping to:</strong> ${order.customer.address}, ${order.customer.city}, ${order.customer.postalCode}, ${order.customer.country}</p>
+        <h3>Order Items:</h3>
+        <ul>`;
+      
+      order.items.forEach(item => {
+        orderHTML += `<li>${item.name} - ${item.price}</li>`;
+      });
+      
+      orderHTML += `</ul><p><strong>Total:</strong> P${order.total}</p>`;
+      
+      document.getElementById('orderDetails').innerHTML = orderHTML;
+      document.getElementById('orderConfirmation').style.display = 'flex';
+    }
+  }
+
+  // Close order confirmation and redirect to home
+  function closeOrderConfirmation() {
+    document.getElementById('orderConfirmation').style.display = 'none';
+    window.location.href = 'index.html?order=success';
+  }
+
+  // Check for order confirmation on page load
+  window.addEventListener('DOMContentLoaded', () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('order') && localStorage.getItem('lastOrder')) {
+      const order = JSON.parse(localStorage.getItem('lastOrder'));
+      if (order) {
+        let orderHTML = `
+          <p><strong>Order #:</strong> ${order.orderNumber}</p>
+          <p><strong>Date:</strong> ${order.date}</p>
+          <p><strong>Customer:</strong> ${order.customer.name}</p>
+          <h3>Order Items:</h3>
+          <ul>`;
+        
+        order.items.forEach(item => {
+          orderHTML += `<li>${item.name} - ${item.price}</li>`;
+        });
+        
+        orderHTML += `</ul><p><strong>Total:</strong> P${order.total}</p>`;
+        
+        document.getElementById('orderDetails').innerHTML = orderHTML;
+        document.getElementById('orderConfirmation').style.display = 'flex';
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Leif Flower Shop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Raleway', sans-serif;
+    }
+
+    body {
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background: #fafafa;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      background-color: #e07b7b;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      cursor: pointer;
+      border-radius: 5px;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+      width: 100%;
+      font-size: 1rem;
+    }
+
+    button:hover {
+      background-color: #d06666;
+    }
+
+    header {
+      background-color: #fff;
+      padding: 15px 0;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-container img {
+      height: 60px;
+      width: auto;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .logo-container h1 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 15px;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+    }
+
+    nav ul li a {
+      font-weight: 600;
+      color: #333;
+    }
+
+    main {
+      flex: 1;
+      padding: 2rem 0;
+    }
+
+    main.container {
+      display: block;
+    }
+
+    .form-section {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .form-section h2 {
+      margin-bottom: 1.5rem;
+      text-align: center;
+      font-size: 1.8rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-family: 'Raleway', sans-serif;
+      font-size: 1rem;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #e07b7b;
+      box-shadow: 0 0 5px rgba(224, 123, 123, 0.3);
+    }
+
+    .form-links {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .form-links a {
+      color: #e07b7b;
+      font-weight: 600;
+    }
+
+    .form-links a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background-color: #f8f8f8;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    html, body, input, button, textarea, select, a, p, h1, h2, h3, h4, h5, h6 {
+      font-family: "Raleway", Arial, sans-serif !important;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="logo-container">
+      <img src="{{ url_for('static', filename='f7.webp') }}" alt="Leif Flower Shop Logo">
+      <h1>Leif Flower Shop</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="{{ url_for('index') }}">Home</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+        <li><a href="{{ url_for('shop') }}">Shop</a></li>
+        <li><a href="{{ url_for('view_cart') }}">Cart</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="form-section">
+    <h2>Register</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div style="padding:1rem;margin-bottom:1rem;border-radius:5px;{% if category == 'success' %}background:#d4edda;color:#155724;border:1px solid #c3e6cb;{% elif category == 'danger' %}background:#f8d7da;color:#721c24;border:1px solid #f5c6cb;{% elif category == 'warning' %}background:#fff3cd;color:#856404;border:1px solid #ffeeba;{% elif category == 'info' %}background:#d1ecf1;color:#0c5460;border:1px solid #bee5eb;{% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    <form method="POST">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+      </div>
+      <button type="submit">Register</button>
+    </form>
+    <div class="form-links">
+      <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Contact us: leifvillaraza@gmail.com | Phone: 09205673485</p>
+  <p>&copy; 2025 Leif Flower Shop. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

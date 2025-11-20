@@ -1,0 +1,129 @@
+.Home:hover {
+  box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.25);
+  margin-right: 2px;
+  }
+  
+  .Home:active {
+    box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.25);
+    margin-top: 10px;
+    margin-right: 10px;
+  }
+  .About:hover {
+    box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.25);
+    margin-right: 2px;
+  }
+
+  .About:active {
+    box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.25);
+    margin-top: 10px;
+    margin-right: 10px;
+  }
+
+  .Contact:hover {
+    box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.25);
+    margin-right: 2px;
+  }
+
+  .Contact:active {
+    box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.25);
+    margin-top: 10px;
+    margin-right: 10px;
+  }
+
+  .shop:hover {
+    box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.25);
+    margin-right: 2px;
+  }
+  
+  .shop:active {
+    box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.25);
+    margin-top: 10px;
+    margin-right: 10px;
+  }
+  .Cart:hover {
+    box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.25);
+    margin-right: 2px;
+  }
+
+  .Cart:active {
+    box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.25);
+    margin-top: 10px;
+    margin-right: 10px; 
+  }
+
+  * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+  }
+  body {
+      font-family: 'Raleway', sans-serif;
+      color: #333;
+      background-size: cover;
+      margin-bottom: 100px;
+  }
+  header {
+      background-color: #fff;
+      padding: 15px 30px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+  }
+  header nav ul {
+      list-style: none;
+      display: flex;
+  }
+  header nav ul li {
+      margin: 0 15px;
+  }
+  header nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+  }
+  .hero {
+      text-align: center;
+      padding: 60px 20px;
+      background: url('/Users/SCC-COLLEGE/Downloads/F6.jpg') no-repeat center center;
+      background-size: cover;
+      color: rgb(48, 45, 45);
+      height: 100vh;
+      overflow: hidden;
+  }
+  .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+  }
+  .container {
+      padding: 20px 30px;
+  }
+  .flower-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+  }
+  .flower-card {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      text-align: center;
+      padding: 15px;
+  }
+  .flower-card img {
+      width: 100%;
+      border-bottom: 2px solid #f0f0f0;
+  }
+  .flower-card h3 {
+      margin: 10px 0;
+      font-weight: 600;
+  }
+  footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #333;
+      color: white;
+      margin-top: 40px;
+  }
